@@ -6,7 +6,7 @@
 #     githubAppIdFile = ...;  # both enable POST /<commit-sha>/retry
 #     githubAppKeyFile = ...;
 #   };
-self:
+callApp:
 {
   config,
   lib,
@@ -22,8 +22,8 @@ in
 
     package = lib.mkOption {
       type = lib.types.package;
-      default = self.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      defaultText = lib.literalExpression "garnixlogs flake package";
+      default = callApp pkgs;
+      defaultText = lib.literalMD "garnixlogs built on `pkgs` with the flake's pinned Go";
       description = "The garnixlogs package to run.";
     };
 
