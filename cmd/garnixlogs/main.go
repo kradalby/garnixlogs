@@ -140,7 +140,8 @@ func serve(ctx context.Context, log *slog.Logger, cfg *config) error {
 		return fmt.Errorf("build log server: %w", err)
 	}
 
-	opts := []web.Option{web.WithLogger(log)}
+	// No app-level auth: a rebound DNS name must not reach private build logs.
+	opts := []web.Option{web.WithLogger(log), web.WithTailnetHostCheck()}
 	if *cfg.stateDir != "" {
 		// tsnet defaults its state to $HOME/.config, which is /var/empty under
 		// the hardened unit; keep it in the writable state directory instead.
