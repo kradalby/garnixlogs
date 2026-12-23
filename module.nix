@@ -33,7 +33,7 @@ in
       description = "Tailnet hostname to serve as (its own tsnet node).";
     };
 
-    localAddr = lib.mkOption {
+    listenAddr = lib.mkOption {
       type = lib.types.str;
       default = "127.0.0.1:9099";
       description = "Loopback address for the local HTTP listener.";
@@ -123,7 +123,7 @@ in
             (lib.getExe cfg.package)
             "--hostname=${cfg.hostname}"
             "--state-dir=/var/lib/garnixlogs"
-            "--local-addr=${cfg.localAddr}"
+            "--listen-addr=${cfg.listenAddr}"
             "--garnix-url=${cfg.garnixURL}"
             "--garnix-user=${cfg.garnixUser}"
             "--default-owner=${cfg.defaultOwner}"

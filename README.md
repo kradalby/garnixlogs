@@ -95,7 +95,7 @@ credentials.
 Run it without joining the tailnet while developing:
 
 ```sh
-GARNIX_TOKEN=… go run ./cmd/garnixlogs --dev --local-addr=127.0.0.1:9099
+GARNIX_TOKEN=… go run ./cmd/garnixlogs --dev --listen-addr=127.0.0.1:9099
 ```
 
 ## Deploying
