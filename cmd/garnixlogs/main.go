@@ -59,7 +59,7 @@ func run() int {
 type config struct {
 	hostname     *string
 	stateDir     *string
-	localAddr    *string
+	listenAddr   *string
 	garnixURL    *string
 	garnixUser   *string
 	defaultOwner *string
@@ -75,7 +75,7 @@ func newCommand(log *slog.Logger, lvl *slog.LevelVar) *ff.Command {
 	cfg := &config{
 		hostname:     fs.StringLong("hostname", "garnixlogs", "tailnet hostname to serve as"),
 		stateDir:     fs.StringLong("state-dir", "", "directory for tsnet state (required unless --dev)"),
-		localAddr:    fs.StringLong("local-addr", "127.0.0.1:9099", "loopback address for the local HTTP listener"),
+		listenAddr:   fs.StringLong("listen-addr", "127.0.0.1:9099", "loopback address for the local HTTP listener"),
 		garnixURL:    fs.StringLong("garnix-url", "https://garnix.kradalby.no", "base URL of the garnix server"),
 		garnixUser:   fs.StringLong("garnix-user", "kradalby", "GitHub login the access token belongs to"),
 		defaultOwner: fs.StringLong("default-owner", "kradalby", "repository owner assumed for a bare repo name"),
@@ -150,7 +150,7 @@ func serve(ctx context.Context, log *slog.Logger, cfg *config) error {
 
 	srv, err := web.NewServer(web.ServerConfig{
 		Hostname:        *cfg.hostname,
-		LocalAddr:       *cfg.localAddr,
+		LocalAddr:       *cfg.listenAddr,
 		AuthKey:         os.Getenv("TS_AUTHKEY"),
 		EnableTailscale: !*cfg.dev,
 	}, opts...)
@@ -162,7 +162,7 @@ func serve(ctx context.Context, log *slog.Logger, cfg *config) error {
 
 	log.Info("serving garnix logs",
 		"hostname", *cfg.hostname,
-		"local_addr", *cfg.localAddr,
+		"listen_addr", *cfg.listenAddr,
 		"garnix", *cfg.garnixURL,
 		"authenticated", gx.Authenticated(),
 		"retry", app != nil,
