@@ -6,7 +6,7 @@ require (
 	github.com/bradleyfalzon/ghinstallation/v2 v2.19.0
 	github.com/google/go-cmp v0.7.0
 	github.com/google/go-github/v88 v88.0.0
-	github.com/kradalby/kra v0.0.0-20261201202351-cabbf50dd1d8
+	github.com/kradalby/kra v0.0.0-20261229173024-d5b48a3764a8
 	github.com/peterbourgon/ff/v4 v4.0.0-beta.1
 	github.com/stretchr/testify v1.12.1
 	tailscale.com v1.106.3
